@@ -80,7 +80,8 @@ fun Context.onderteken(pdf: Uri, naam: String, stukken: List<Stuk>, tochDoor: Bo
         }
     } catch (_: InvalidPasswordException) {
         Uitslag.Mislukt("This PDF has a password. The app can't sign it.")
-    } catch (_: java.io.IOException) {
+    } catch (_: Exception) {
+        // bij een rare pdf gooit PdfBox van alles; wat je erop gezet hebt, mag daar niet door verdwijnen
         Uitslag.Mislukt("Couldn't save. The PDF may be damaged, or the phone is full.")
     } catch (_: OutOfMemoryError) {
         Uitslag.Mislukt("This PDF is too large for your phone.")
@@ -114,7 +115,7 @@ private fun Context.schrijf(document: PDDocument, naam: String): Document {
     try {
         contentResolver.openOutputStream(uit)?.use { document.save(it) } ?: throw java.io.IOException("no space")
         contentResolver.update(uit, ContentValues().apply { put(Downloads.IS_PENDING, 0) }, null, null)
-    } catch (e: Exception) {
+    } catch (e: Throwable) { // ook bij te weinig geheugen
         contentResolver.delete(uit, null, null) // een half bestand laten we niet achter
         throw e
     }

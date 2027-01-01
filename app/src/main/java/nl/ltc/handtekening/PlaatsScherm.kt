@@ -143,7 +143,8 @@ fun PlaatsScherm(pdf: Document, model: HandtekeningModel, onTerug: () -> Unit, o
             bezig = false
         }
     }
-    val terug = { if (stukken.isEmpty()) onTerug() else stoppen = true }
+    // tijdens het opslaan even niet: anders staat er straks een pdf waarvan je dacht dat je hem niet wilde
+    val terug = { if (bezig) Unit else if (stukken.isEmpty()) onTerug() else stoppen = true }
     BackHandler { terug() }
 
     Column(Modifier.fillMaxSize().background(LtcKleuren.vlak0).clickable(enabled = false) {}) {
