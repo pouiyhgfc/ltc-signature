@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Handtekeningen gaan niet mee naar de back-up op internet, wel bij rechtstreeks overzetten naar een nieuwe telefoon. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="handtekeningen/" />
+    </cloud-backup>
+</data-extraction-rules>
