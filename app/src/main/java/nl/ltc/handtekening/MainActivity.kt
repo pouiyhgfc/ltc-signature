@@ -56,6 +56,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import nl.ltc.deel.Balk
+import nl.ltc.deel.UpdateRegel
 import nl.ltc.deel.Document
 import nl.ltc.deel.HoofdKnop
 import nl.ltc.deel.Kop
@@ -67,6 +68,7 @@ import nl.ltc.deel.MenuRegel
 import nl.ltc.deel.Rij
 import nl.ltc.deel.StilleKnop
 import nl.ltc.deel.Uitleg
+import nl.ltc.deel.UpdateInstelling
 import nl.ltc.deel.VolScherm
 import nl.ltc.deel.deel
 import nl.ltc.deel.document
@@ -136,6 +138,7 @@ fun Context.toonPdf(wat: Document) {
 private fun HandtekeningApp(gekregen: Uri?, onGehad: () -> Unit, model: HandtekeningModel = viewModel()) {
     val context = LocalContext.current
     var tekent by remember { mutableStateOf(false) }
+    var instellingen by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf<File?>(null) }
     var weg by remember { mutableStateOf<(() -> Unit)?>(null) }
     val kies = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) model.open(it) }
@@ -144,7 +147,8 @@ private fun HandtekeningApp(gekregen: Uri?, onGehad: () -> Unit, model: Handteke
 
     Box(Modifier.fillMaxSize().background(LtcKleuren.vlak0)) {
         Column {
-            Kop("Signature")
+            Kop("Signature") { nl.ltc.deel.Knop(Deel.drawable.ic_instellingen, "Settings", { instellingen = true }) }
+            UpdateRegel()
             LazyColumn(contentPadding = PaddingValues(bottom = 90.dp)) {
                 item { HoofdKnop("Choose PDF", { runCatching { kies.launch(arrayOf(PDF)) }.onFailure { context.meld("This phone has no file picker") } }, Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp)) }
                 item {
@@ -172,6 +176,10 @@ private fun HandtekeningApp(gekregen: Uri?, onGehad: () -> Unit, model: Handteke
         model.klaar?.let { pdf ->
             BackHandler { model.klaar = null }
             KlaarScherm(pdf) { model.klaar = null }
+        }
+        if (instellingen) {
+            BackHandler { instellingen = false }
+            VolScherm("Settings", { instellingen = false }) { UpdateInstelling() }
         }
         if (tekent) {
             BackHandler { tekent = false }

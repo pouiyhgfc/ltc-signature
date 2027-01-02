@@ -19,7 +19,15 @@ Signatures you make are kept in the app for next time. Tap one on the first scre
 2. Open the file. Android asks once whether your browser may install apps: allow it, go back and tap **Install**.
 3. Open LTC Signature. It needs no permissions: it only sees the PDFs you choose.
 
-You need Android 13 or newer and a 64-bit (arm64) phone, which is nearly every phone from recent years. Updates install over the old version and keep your settings.
+You need Android 13 or newer and a 64-bit (arm64) phone, which is nearly every phone from recent years.
+
+### Updates
+
+When there's a new version, a line appears at the top the next time you open the app. Tap **View** to see what's new and **Update** to install it. Your settings stay.
+
+The first time, Android asks whether LTC Signature may install apps. Allow it, go back and tap **Update** again. Android then shows its own install screen.
+
+**Settings** shows your version at the top, with the button **Check for updates**. Turn off **Check automatically** if you only want to check yourself. Version 1.1.1 and older can't do this yet: install the new version once from the download link.
 
 ## Good to know
 
@@ -30,7 +38,7 @@ You need Android 13 or newer and a 64-bit (arm64) phone, which is nearly every p
 
 ## Privacy
 
-The app has no internet permission, so it can't send anything. No account, no ads, no tracking. Your signatures are stored in the app itself, where other apps can’t reach them. They are left out of Android’s online backup, and only move along when you copy your phone directly to a new one.
+The app uses the internet for one thing: looking on GitHub for a new version, at most once a day, and downloading it if you tap **Update**. Nothing about you or your PDFs or signatures is sent. As with any website, GitHub does see your IP address. You can turn it off in **Settings**. No account, no ads, no tracking. Your signatures are stored in the app itself, where other apps can’t reach them. They are left out of Android’s online backup, and only move along when you copy your phone directly to a new one.
 
 ## Build it yourself
 

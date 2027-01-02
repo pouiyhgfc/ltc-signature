@@ -7,7 +7,8 @@ Put your signature on a PDF.
 - Draw it with your finger, or take it from a photo
 - Add the date or some text
 - Your original stays as it is: you get a signed copy
-- Free, no ads, no internet
+- Free, no ads, no account
+- Tells you when there's a new version
 
 It puts a picture of your signature on the page. It is not a certified digital signature.
 
