@@ -2,7 +2,7 @@
 
 Put your signature on a PDF.
 
-[<img src="docs/download.svg" alt="Download LTC Signature" width="360">](https://github.com/pouiyhgfc/ltc-signature/raw/download/LTC-Signature.apk)
+[<img src="docs/download.svg" alt="Download LTC Signature" width="360">](https://github.com/pouiyhgfc/ltc-signature/releases/latest/download/LTC-Signature.apk)
 
 - Draw it with your finger, or take it from a photo
 - Add the date or some text
