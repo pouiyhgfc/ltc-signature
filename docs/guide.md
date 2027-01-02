@@ -17,7 +17,7 @@ Signatures you make are kept in the app for next time. Tap one on the first scre
 
 1. On your phone, tap [this download link](https://github.com/pouiyhgfc/ltc-signature/raw/download/LTC-Signature.apk). Your browser may warn about `.apk` files: choose to download anyway.
 2. Open the file. Android asks once whether your browser may install apps: allow it, go back and tap **Install**.
-3. Open LTC Signature. It needs no permissions: it only sees the PDFs you choose.
+3. Open LTC Signature. It doesn't need access to your files: it only sees the PDFs you choose.
 
 You need Android 13 or newer and a 64-bit (arm64) phone, which is nearly every phone from recent years.
 
