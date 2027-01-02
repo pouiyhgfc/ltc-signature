@@ -1,0 +1,7 @@
+naam=LTC Signature
+app=nl.ltc.handtekening
+versie=1.2
+code=4
+bestand=LTC-Signature.apk
+sleutel=b83e300df93ad2c75612c1d386f2120ccc93b3b8dd766eb884370d81065ec544
+commit=7fdc5eb7718a501c8d4c4d721e3450bb95af9fe3
